@@ -103,6 +103,99 @@
 	window.addEventListener('load', queueUpdate);
 	updateNavigation();
 
+	// Keep all content available without JavaScript and on larger screens.
+	const compact = matchMedia('(max-width: 800px)');
+	const jobList = document.querySelector('.experience-list');
+	const jobRows = Array.from(jobList.children);
+	const updateJobs = jobRows.map((job, index) => {
+		const heading = job.querySelector('h3');
+		const list = job.querySelector('ul');
+		const button = document.createElement('button');
+		button.type = 'button';
+		button.className = 'job-toggle';
+		button.textContent = heading.textContent;
+		button.setAttribute('aria-label', heading.textContent + ' at ' + job.querySelector('.experience-org').textContent.trim());
+		list.id = 'role-' + index;
+		button.setAttribute('aria-controls', list.id);
+		function expand(open) {
+			button.setAttribute('aria-expanded', String(open));
+			list.hidden = !open;
+		}
+		button.addEventListener('click', () => expand(list.hidden));
+		return () => {
+			heading.replaceChildren(compact.matches ? button : button.textContent);
+			expand(!compact.matches);
+		};
+	});
+
+	function limitList(list, count, label) {
+		const extra = Array.from(list.children).slice(count);
+		const button = document.createElement('button');
+		button.type = 'button';
+		button.className = 'show-more';
+		list.after(button);
+		function show(open) {
+			button.hidden = !compact.matches;
+			button.textContent = open ? 'Show fewer ' + label : 'View all ' + label;
+			button.setAttribute('aria-expanded', String(open));
+			extra.forEach(item => { item.hidden = !open; });
+		}
+		button.addEventListener('click', () => {
+			const opening = extra[0].hidden;
+			show(opening);
+			if (opening) {
+				const first = extra[0];
+				(first.matches('a') ? first : first.querySelector('button')).focus({ preventScroll: true });
+			}
+		});
+		return () => show(!compact.matches);
+	}
+	const updateRoles = limitList(jobList, 3, 'roles');
+	const updateWriting = limitList(document.querySelector('.article-list'), 2, 'articles');
+	function setLayout() {
+		updateJobs.forEach(update => update());
+		updateRoles();
+		updateWriting();
+		main.querySelectorAll('details').forEach(detail => { detail.open = !compact.matches; });
+	}
+	compact.addEventListener('change', setLayout);
+	setLayout();
+	if ('ResizeObserver' in window) new ResizeObserver(queueUpdate).observe(main);
+
+	// Native horizontal scrolling also works with touch and trackpads.
+	function addGalleryControls(grid, label) {
+		const cards = Array.from(grid.children);
+		const controls = document.createElement('div');
+		controls.className = 'gallery-controls';
+		const counter = document.createElement('span');
+		counter.setAttribute('aria-live', 'polite');
+		let current = 0;
+		function arrow(direction, name, symbol) {
+			const button = document.createElement('button');
+			button.type = 'button';
+			button.textContent = symbol;
+			button.setAttribute('aria-label', name + ' ' + label);
+			button.addEventListener('click', () => {
+				const next = (current + direction + cards.length) % cards.length;
+				grid.scrollTo({ left: cards[next].offsetLeft - cards[0].offsetLeft });
+			});
+			return button;
+		}
+		controls.append(arrow(-1, 'Previous', '←'), counter, arrow(1, 'Next', '→'));
+		grid.after(controls);
+		function sync() {
+			const step = cards[1].offsetLeft - cards[0].offsetLeft;
+			current = Math.max(0, Math.min(cards.length - 1, Math.round(grid.scrollLeft / step) || 0));
+			const value = (current + 1) + ' / ' + cards.length;
+			if (counter.textContent !== value) counter.textContent = value;
+		}
+		grid.addEventListener('scroll', sync, { passive: true });
+		window.addEventListener('resize', sync);
+		sync();
+	}
+	addGalleryControls(document.querySelector('.industry-work'), 'impact story');
+	addGalleryControls(document.querySelector('.project-grid'), 'public project');
+
 	// Keep the page readable even when motion or browser APIs are disabled.
 	const motion = matchMedia('(prefers-reduced-motion: no-preference)');
 	if (!('IntersectionObserver' in window) || !Element.prototype.animate) return;
@@ -131,6 +224,11 @@
 			if (visibleJobs.has(job)) continue;
 			visibleJobs.add(job);
 			if (!motion.matches || job.matches(':focus-within')) continue;
+			if (compact.matches) {
+				reveal(job.querySelector('header'), delay, '0 16px', 520);
+				delay = Math.min(160, delay + 80);
+				continue;
+			}
 			reveal(job.querySelector('.experience-logo'), delay, '-20px 0');
 			reveal(job.querySelector('.experience-heading'), delay + 60, '0 32px', 850);
 			reveal(job.querySelector('.experience-meta'), delay + 120);
@@ -161,7 +259,7 @@
 		}
 	}, { threshold: 0.06 });
 	document.querySelectorAll(
-		'.metrics > div, section h2, .industry-work > div, .project-card, .skills > div, ' +
+		'.metrics > div, section h2, .industry-work > article, .project-card, .skills > details, ' +
 		'.article-card, .info-panel, .certification-card, #contact p, #contact .button'
 	).forEach(element => observer.observe(element));
 	motion.addEventListener('change', () => {

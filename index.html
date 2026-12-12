@@ -22,7 +22,7 @@
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap">
 		<link rel="stylesheet" href="assets/css/fontawesome-all.min.css">
-		<link rel="stylesheet" href="assets/css/main.css?v=aab5d5ef">
+		<link rel="stylesheet" href="assets/css/main.css?v=038b6ea2">
 		<link href="images/favicon.ico" rel="icon" type="image/x-icon">
 	</head>
 	<body>
@@ -37,6 +37,7 @@
 			</a>
 			<nav id="nav" aria-label="Primary">
 				<a href="#about"><span class="fas fa-user" aria-hidden="true"></span>Overview</a>
+				<a href="#impact"><span class="fas fa-chart-line" aria-hidden="true"></span>Impact</a>
 				<a href="#experience"><span class="fas fa-briefcase" aria-hidden="true"></span>Experience</a>
 				<a href="#project"><span class="fas fa-layer-group" aria-hidden="true"></span>Projects</a>
 				<a href="#skills"><span class="fas fa-code" aria-hidden="true"></span>Expertise</a>
@@ -57,17 +58,53 @@
 				<div class="hero">
 					<p class="kicker">Said Rasidin &nbsp; / &nbsp; AI/ML Engineer</p>
 					<h1>I build AI systems<br><em>for production.</em></h1>
-					<p class="lead">I build AI agents for enterprise teams and customer service. My work also spans recommendation systems and demand forecasting.</p>
+					<p class="lead">I specialize in enterprise AI agents, recommendations and demand forecasting.</p>
 					<div class="actions">
-						<a class="button primary" href="#project">View projects <span class="fas fa-arrow-down" aria-hidden="true"></span></a>
-						<a class="button" href="https://www.linkedin.com/in/said-rasidin/"><span class="fab fa-linkedin" aria-hidden="true"></span>Connect on LinkedIn</a>
+						<a class="button primary" href="#impact">View work <span class="fas fa-arrow-down" aria-hidden="true"></span></a>
+						<a class="button" href="https://www.linkedin.com/in/said-rasidin/"><span class="fab fa-linkedin" aria-hidden="true"></span>LinkedIn</a>
 					</div>
 				</div>
 				<dl class="metrics" aria-label="Career highlights">
 					<div><dt>Experience in data and ML</dt><dd>5+ years</dd></div>
-					<div><dt>Recommendation CPU usage</dt><dd>95% <span>→</span> 20%</dd></div>
 					<div><dt>Daily entity extraction time</dt><dd>2 hr <span>→</span> 15 min</dd></div>
 				</dl>
+			</section>
+			<section id="impact">
+				<h2>Selected impact</h2>
+				<div class="industry-work">
+					<article>
+						<small><span class="fas fa-newspaper" aria-hidden="true"></span>Tribun Network · KG Media</small>
+						<h3><span>95% → 20%</span>CPU usage for article recommendations</h3>
+						<details open>
+							<summary>Project details</summary>
+							<p>I combined vector search with caching so repeated requests could reuse related stories, freeing up capacity for new searches.</p>
+						</details>
+					</article>
+					<article>
+						<small><span class="fas fa-chart-bar" aria-hidden="true"></span>TenEleven.ai · Consumer goods</small>
+						<h3><span>No SQL needed</span>Sales analytics in Microsoft Teams</h3>
+						<details open>
+							<summary>Project details</summary>
+							<p>I helped deploy an assistant that turns sales questions into read-only queries. Teams get figures directly in chat without opening a BI dashboard.</p>
+						</details>
+					</article>
+					<article>
+						<small><span class="fas fa-comments" aria-hidden="true"></span>TenEleven.ai · Automotive</small>
+						<h3><span>3 channels</span>Self-service dealer search and test drives</h3>
+						<details open>
+							<summary>Project details</summary>
+							<p>I built flows for WhatsApp, web and mobile so customers can find dealers, request test drives or reach a human agent.</p>
+						</details>
+					</article>
+					<article>
+						<small><span class="fas fa-boxes" aria-hidden="true"></span>Praktis.co · Supply chain</small>
+						<h3><span>Thousands of SKUs</span>Demand forecasts for stock planning</h3>
+						<details open>
+							<summary>Project details</summary>
+							<p>I automated batch forecasts so planners could see expected demand and decide how many units of each product to stock.</p>
+						</details>
+					</article>
+				</div>
 			</section>
 			<section id="experience">
 				<h2>Experience</h2>
@@ -229,43 +266,7 @@
 				</div>
 			</section>
 			<section id="project">
-				<h2>Selected projects</h2>
-				<h3>Industry work</h3>
-				<dl class="industry-work">
-					<div>
-						<dt>
-							<small><span class="fas fa-chart-bar" aria-hidden="true"></span>TenEleven.ai · Consumer goods</small>
-							Retail analytics assistant
-						</dt>
-						<dd class="impact">Sales answers in Teams, without writing SQL</dd>
-						<dd>Business users can explore retail sales without switching to a BI dashboard. I helped deploy an assistant that turns their questions into read-only queries and returns the figures in the same chat.</dd>
-					</div>
-					<div>
-						<dt>
-							<small><span class="fas fa-comments" aria-hidden="true"></span>TenEleven.ai · Automotive</small>
-							Multichannel customer support
-						</dt>
-						<dd class="impact">Self-service across 3 customer channels</dd>
-						<dd>Customers can find a dealer or request a test drive on WhatsApp, the website, or the mobile app. I built flows that route requests to the right service or a human agent.</dd>
-					</div>
-					<div>
-						<dt>
-							<small><span class="fas fa-newspaper" aria-hidden="true"></span>Tribun Network - KG Media</small>
-							Article recommendations
-						</dt>
-						<dd class="impact">CPU usage fell from 95% to 20%</dd>
-						<dd>I paired vector search with caching so the recommendation service could reuse related stories for repeated requests. That freed up processing capacity for new searches.</dd>
-					</div>
-					<div>
-						<dt>
-							<small><span class="fas fa-boxes" aria-hidden="true"></span>Praktis.co · Supply chain</small>
-							Demand forecasting
-						</dt>
-						<dd class="impact">Stock planning for thousands of SKUs</dd>
-						<dd>I automated batch forecasts so planners could see expected demand for each product and decide how many units to stock across the catalog.</dd>
-					</div>
-				</dl>
-				<h3 class="public-heading">Public projects and write-ups</h3>
+				<h2>Public projects</h2>
 				<div class="project-grid">
 					<article class="project-card">
 						<a href="https://medium.com/jakartasmartcity/few-shot-image-classification-with-jaki-report-images-68128813f003" target="_blank" rel="noopener noreferrer" class="project-image">
@@ -276,7 +277,7 @@
 							<h3>
 								<a href="https://medium.com/jakartasmartcity/few-shot-image-classification-with-jaki-report-images-68128813f003" target="_blank" rel="noopener noreferrer">Few-shot classification of JAKI reports</a>
 							</h3>
-							<p>Built a few-shot classification prototype for citizen report images, with a web app and prediction API to support category recommendations.</p>
+							<p>A web app and API suggest categories for citizen reports from just a few example images.</p>
 							<ul class="project-tags" aria-label="Project technologies">
 								<li>Computer Vision</li>
 								<li>Few-shot</li>
@@ -322,14 +323,32 @@
 			</section>
 			<section id="skills">
 				<h2>Technical expertise</h2>
-				<dl class="skills">
-					<div><dt>Machine learning</dt><dd>PyTorch, BERT, HiDEC, XGBoost, LightGBM, few-shot learning and demand forecasting</dd></div>
-					<div><dt>AI agents</dt><dd>Natural language to SQL, tool calling, Strands Agents SDK, Microsoft Agent Framework, Dify and Hermes Agent</dd></div>
-					<div><dt>Search and retrieval</dt><dd>Embeddings, vector search, Qdrant, Azure AI Search and retrieval-augmented generation</dd></div>
-					<div><dt>Data engineering</dt><dd>Python, SQL, Apache Airflow, BigQuery, Databricks, Amazon Athena and Microsoft Fabric</dd></div>
-					<div><dt>Cloud and deployment</dt><dd>Amazon Bedrock, Azure AI Foundry, Vertex AI, FastAPI, Docker, Cloud Run and Amazon EC2</dd></div>
-					<div><dt>Optimization and analytics</dt><dd>Production scheduling, Pyomo, Lingo, Amazon QuickSight and Metabase</dd></div>
-				</dl>
+				<div class="skills">
+					<details open>
+						<summary>Machine learning</summary>
+						<ul class="project-tags"><li>PyTorch</li><li>BERT</li><li>HiDEC</li><li>XGBoost</li><li>LightGBM</li><li>few-shot learning</li><li>demand forecasting</li></ul>
+					</details>
+					<details open>
+						<summary>AI agents</summary>
+						<ul class="project-tags"><li>Natural language to SQL</li><li>tool calling</li><li>Strands Agents SDK</li><li>Microsoft Agent Framework</li><li>Dify</li><li>Hermes Agent</li></ul>
+					</details>
+					<details open>
+						<summary>Search and retrieval</summary>
+						<ul class="project-tags"><li>Embeddings</li><li>vector search</li><li>Qdrant</li><li>Azure AI Search</li><li>retrieval-augmented generation</li></ul>
+					</details>
+					<details open>
+						<summary>Data engineering</summary>
+						<ul class="project-tags"><li>Python</li><li>SQL</li><li>Apache Airflow</li><li>BigQuery</li><li>Databricks</li><li>Amazon Athena</li><li>Microsoft Fabric</li></ul>
+					</details>
+					<details open>
+						<summary>Cloud and deployment</summary>
+						<ul class="project-tags"><li>Amazon Bedrock</li><li>Azure AI Foundry</li><li>Vertex AI</li><li>FastAPI</li><li>Docker</li><li>Cloud Run</li><li>Amazon EC2</li></ul>
+					</details>
+					<details open>
+						<summary>Optimization and analytics</summary>
+						<ul class="project-tags"><li>Production scheduling</li><li>Pyomo</li><li>Lingo</li><li>Amazon QuickSight</li><li>Metabase</li></ul>
+					</details>
+				</div>
 				<p class="languages"><strong>Languages</strong> &nbsp; Indonesian and English (C1 Advanced)</p>
 			</section>
 			<section id="writing">
@@ -406,6 +425,6 @@
 			</section>
 			<footer>© 2026 Said Rasidin <a href="#about">Back to top ↑</a></footer>
 		</main>
-		<script src="assets/js/site-app.js" defer></script>
+		<script src="assets/js/site-app.js?v=54ad90f5" defer></script>
 	</body>
 </html>
