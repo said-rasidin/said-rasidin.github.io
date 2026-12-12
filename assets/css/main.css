@@ -88,11 +88,11 @@ section, footer { padding: 3.75rem var(--space); border-bottom: 1px solid var(--
 
 /* Introduction */
 #about {
+	position: relative;
 	background: linear-gradient(115deg, #fff 27%, #eff8f7);
 	padding-top: clamp(3.5rem, 6vw, 6.25rem);
 	padding-bottom: 2.6rem;
 }
-#about { position: relative; }
 #about::before {
 	content: "";
 	position: absolute;
@@ -252,23 +252,23 @@ footer { display: flex; justify-content: space-between; font-size: .9rem; paddin
 	.site-scrim[hidden] { display: block; opacity: 0; pointer-events: none; }
 	body:has(.is-open) { overflow: hidden; }
 	section { scroll-margin-top: 2rem; }
-}
-@media (max-width: 800px) {
-	.industry-work { grid-template-columns: 1fr; }
 	#about { overflow: clip; isolation: isolate; }
 	#about::before {
 		top: -1rem;
-		right: -14%;
+		right: max(-14%, -4rem);
 		width: min(78%, 390px);
-		opacity: .11;
+		opacity: .08;
 		z-index: -1;
 	}
+	.lead { max-width: 34rem; }
+}
+@media (max-width: 800px) {
+	.industry-work { grid-template-columns: 1fr; }
 	.metrics { margin-top: 1.7rem; }
 	.project-grid, .certification-grid { grid-template-columns: 1fr; }
 	.project-image img { max-height: 16rem; }
 	.experience-content header { display: block; }
 	.experience-meta { text-align: left; margin-top: .3rem; }
-	.lead { max-width: 34rem; }
 }
 @media (max-width: 620px) {
 	section { padding-block: 2.5rem; }
