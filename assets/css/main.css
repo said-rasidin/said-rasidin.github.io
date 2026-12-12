@@ -92,18 +92,16 @@ section, footer { padding: 3.75rem var(--space); border-bottom: 1px solid var(--
 	padding-top: clamp(3.5rem, 6vw, 6.25rem);
 	padding-bottom: 2.6rem;
 }
-@media (min-width: 801px) {
-	#about { position: relative; }
-	#about::before {
-		content: "";
-		position: absolute;
-		right: max(3%, (100% - 1170px) / 2);
-		top: clamp(3.5rem, 6vw, 6.25rem);
-		width: min(42%, 510px);
-		aspect-ratio: 480 / 368;
-		background: url("../../images/neural-network.svg") center / contain no-repeat;
-		pointer-events: none;
-	}
+#about { position: relative; }
+#about::before {
+	content: "";
+	position: absolute;
+	right: max(3%, (100% - 1170px) / 2);
+	top: clamp(3.5rem, 6vw, 6.25rem);
+	width: min(42%, 510px);
+	aspect-ratio: 480 / 368;
+	background: url("../../images/neural-network.svg") center / contain no-repeat;
+	pointer-events: none;
 }
 .kicker, .project-body > span {
 	color: var(--accent);
@@ -160,8 +158,11 @@ h1 em { color: var(--accent); font: italic 1.07em/1.05 Georgia, serif; letter-sp
 }
 .experience-logo { position: absolute; left: 0; }
 .experience-logo img, .info-logo img { max-height: 2.65rem; object-fit: contain; }
-/* Show the emblem at the left of the official white wordmark. */
-.experience-logo .kpn-mark { width: 100%; height: 100%; object-fit: cover; object-position: left; }
+/* Frame the left-hand emblems of wide wordmarks without stretching them. */
+.experience-logo :is(.kpn-mark, .geology-mark, .teneleven-mark, .praktis-mark) { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: left; }
+.experience-logo .geology-mark { object-position: .8% center; }
+.experience-logo .teneleven-mark { aspect-ratio: 495 / 228; }
+.experience-logo .praktis-mark { aspect-ratio: 260 / 206; transform: translateY(-7%); }
 .experience-org { color: var(--accent); font-weight: 500; margin-top: .15rem; }
 .experience-org a:hover { text-decoration: underline; }
 .experience-meta { margin-left: auto; text-align: right; font-size: .89rem; color: var(--muted); flex: none; }
@@ -196,15 +197,12 @@ h1 em { color: var(--accent); font: italic 1.07em/1.05 Georgia, serif; letter-sp
 	letter-spacing: normal;
 }
 .industry-work .fas { font-size: 1.05rem; }
-.workflow {
-	margin-top: auto;
-	padding-top: .9rem;
-	border-top: 1px solid var(--line);
-	font-size: .86rem;
-	font-weight: 500;
-	color: var(--ink);
+.industry-work .impact {
+	color: var(--accent);
+	font-size: 1.08rem;
+	font-weight: 600;
+	line-height: 1.35;
 }
-.workflow span { color: var(--accent); margin-inline: .15rem; }
 .public-heading { margin: 2rem 0 1.25rem; }
 .project-grid, .certification-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
 .project-card, .certification-card { border: 1px solid var(--line); border-radius: .8rem; overflow: hidden; }
@@ -257,13 +255,13 @@ footer { display: flex; justify-content: space-between; font-size: .9rem; paddin
 }
 @media (max-width: 800px) {
 	.industry-work { grid-template-columns: 1fr; }
-	.hero::after {
-		content: "";
-		display: block;
-		width: min(84%, 300px);
-		aspect-ratio: 480 / 368;
-		margin: 1.7rem auto 0;
-		background: url("../../images/neural-network.svg") center / contain no-repeat;
+	#about { overflow: clip; isolation: isolate; }
+	#about::before {
+		top: -1rem;
+		right: -14%;
+		width: min(78%, 390px);
+		opacity: .11;
+		z-index: -1;
 	}
 	.metrics { margin-top: 1.7rem; }
 	.project-grid, .certification-grid { grid-template-columns: 1fr; }
