@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 368" fill="none">
+  <defs>
+    <g id="node">
+      <circle r="14" fill="currentColor" opacity=".09"/>
+      <circle r="9.5" fill="#f6fcfc" stroke="currentColor" stroke-width="1.5"/>
+      <circle r="5.5" fill="currentColor"/>
+    </g>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r=".85" fill="#267776" opacity=".2"/>
+    </pattern>
+  </defs>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .pulse { stroke-dasharray: 3 97; animation: flow 4s linear infinite; }
+      .pulse:nth-child(2) { animation-delay: -1.4s; }
+      .pulse:nth-child(3) { animation-delay: -2.7s; }
+    }
+    @keyframes flow { to { stroke-dashoffset: -100; } }
+  </style>
+  <rect width="480" height="368" fill="url(#dots)"/>
+  <g stroke="#38768c" stroke-opacity=".27" stroke-width="1.1">
+    <path d="M32 109L136 59 M32 109L136 109 M32 109L136 159 M32 109L136 209 M32 109L136 259 M32 109L136 309"/>
+    <path d="M32 159L136 59 M32 159L136 109 M32 159L136 159 M32 159L136 209 M32 159L136 259 M32 159L136 309"/>
+    <path d="M32 209L136 59 M32 209L136 109 M32 209L136 159 M32 209L136 209 M32 209L136 259 M32 209L136 309"/>
+    <path d="M32 259L136 59 M32 259L136 109 M32 259L136 159 M32 259L136 209 M32 259L136 259 M32 259L136 309"/>
+    <path d="M136 59L240 34 M136 59L240 84 M136 59L240 134 M136 59L240 184 M136 59L240 234 M136 59L240 284 M136 59L240 334"/>
+    <path d="M136 109L240 34 M136 109L240 84 M136 109L240 134 M136 109L240 184 M136 109L240 234 M136 109L240 284 M136 109L240 334"/>
+    <path d="M136 159L240 34 M136 159L240 84 M136 159L240 134 M136 159L240 184 M136 159L240 234 M136 159L240 284 M136 159L240 334"/>
+    <path d="M136 209L240 34 M136 209L240 84 M136 209L240 134 M136 209L240 184 M136 209L240 234 M136 209L240 284 M136 209L240 334"/>
+    <path d="M136 259L240 34 M136 259L240 84 M136 259L240 134 M136 259L240 184 M136 259L240 234 M136 259L240 284 M136 259L240 334"/>
+    <path d="M136 309L240 34 M136 309L240 84 M136 309L240 134 M136 309L240 184 M136 309L240 234 M136 309L240 284 M136 309L240 334"/>
+    <path d="M240 34L344 84 M240 34L344 134 M240 34L344 184 M240 34L344 234 M240 34L344 284"/>
+    <path d="M240 84L344 84 M240 84L344 134 M240 84L344 184 M240 84L344 234 M240 84L344 284"/>
+    <path d="M240 134L344 84 M240 134L344 134 M240 134L344 184 M240 134L344 234 M240 134L344 284"/>
+    <path d="M240 184L344 84 M240 184L344 134 M240 184L344 184 M240 184L344 234 M240 184L344 284"/>
+    <path d="M240 234L344 84 M240 234L344 134 M240 234L344 184 M240 234L344 234 M240 234L344 284"/>
+    <path d="M240 284L344 84 M240 284L344 134 M240 284L344 184 M240 284L344 234 M240 284L344 284"/>
+    <path d="M240 334L344 84 M240 334L344 134 M240 334L344 184 M240 334L344 234 M240 334L344 284"/>
+    <path d="M344 84L448 134 M344 84L448 184 M344 84L448 234"/>
+    <path d="M344 134L448 134 M344 134L448 184 M344 134L448 234"/>
+    <path d="M344 184L448 134 M344 184L448 184 M344 184L448 234"/>
+    <path d="M344 234L448 134 M344 234L448 184 M344 234L448 234"/>
+    <path d="M344 284L448 134 M344 284L448 184 M344 284L448 234"/>
+  </g>
+  <g stroke="#0c9186" stroke-width="1.65" opacity=".65">
+    <path d="M32 109L136 159L240 84L344 134L448 184"/>
+    <path d="M32 209L136 109L240 184L344 234L448 134"/>
+    <path d="M32 259L136 309L240 234L344 184L448 234"/>
+  </g>
+  <g stroke="#16bfaf" stroke-width="4" stroke-linecap="round">
+    <path class="pulse" pathLength="100" d="M32 109L136 159L240 84L344 134L448 184"/>
+    <path class="pulse" pathLength="100" d="M32 209L136 109L240 184L344 234L448 134"/>
+    <path class="pulse" pathLength="100" d="M32 259L136 309L240 234L344 184L448 234"/>
+  </g>
+  <g color="#225575">
+    <use href="#node" transform="translate(32 109)"/>
+    <use href="#node" transform="translate(32 159)"/>
+    <use href="#node" transform="translate(32 209)"/>
+    <use href="#node" transform="translate(32 259)"/>
+  </g>
+  <g color="#168b87">
+    <use href="#node" transform="translate(136 59)"/>
+    <use href="#node" transform="translate(136 109)"/>
+    <use href="#node" transform="translate(136 159)"/>
+    <use href="#node" transform="translate(136 209)"/>
+    <use href="#node" transform="translate(136 259)"/>
+    <use href="#node" transform="translate(136 309)"/>
+  </g>
+  <g color="#0d756f">
+    <use href="#node" transform="translate(240 34)"/>
+    <use href="#node" transform="translate(240 84)"/>
+    <use href="#node" transform="translate(240 134)"/>
+    <use href="#node" transform="translate(240 184)"/>
+    <use href="#node" transform="translate(240 234)"/>
+    <use href="#node" transform="translate(240 284)"/>
+    <use href="#node" transform="translate(240 334)"/>
+  </g>
+  <g color="#168b87">
+    <use href="#node" transform="translate(344 84)"/>
+    <use href="#node" transform="translate(344 134)"/>
+    <use href="#node" transform="translate(344 184)"/>
+    <use href="#node" transform="translate(344 234)"/>
+    <use href="#node" transform="translate(344 284)"/>
+  </g>
+  <g color="#225575">
+    <use href="#node" transform="translate(448 134)"/>
+    <use href="#node" transform="translate(448 184)"/>
+    <use href="#node" transform="translate(448 234)"/>
+  </g>
+</svg>

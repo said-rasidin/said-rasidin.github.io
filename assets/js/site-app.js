@@ -2,10 +2,13 @@
 	'use strict';
 
 	const header = document.getElementById('header');
+	const main = document.getElementById('main');
 	const toggle = document.querySelector('.mobile-menu-toggle');
 	const scrim = document.querySelector('.site-scrim');
 	const navLinks = Array.from(document.querySelectorAll('#nav a'));
 	const mobile = window.matchMedia('(max-width: 1024px)');
+	const navigation = document.getElementById('nav');
+	const progress = document.querySelector('.scroll-progress');
 	let menuOpen = false;
 
 	function setMenu(open, restoreFocus = false) {
@@ -16,6 +19,7 @@
 		scrim.hidden = !open;
 		// Keep the off-screen menu out of the keyboard focus order.
 		header.inert = mobile.matches && !open;
+		main.inert = open;
 		if (restoreFocus) toggle.focus();
 	}
 
@@ -55,80 +59,112 @@
 	setMenu(false);
 	document.documentElement.classList.add('js-enabled');
 
-	let scrollQueued = false;
-	const progress = document.querySelector('.scroll-progress span');
-	function updateScroll() {
-		const doc = document.documentElement;
-		const scrollable = doc.scrollHeight - doc.clientHeight;
-		progress.style.width = `${scrollable > 0 ? Math.min(100, Math.max(0, doc.scrollTop / scrollable * 100)) : 0}%`;
-		scrollQueued = false;
-	}
-	window.addEventListener('scroll', () => {
-		if (scrollQueued) return;
-		scrollQueued = true;
-		window.requestAnimationFrame(updateScroll);
-	}, { passive: true });
-	window.addEventListener('resize', updateScroll, { passive: true });
-	updateScroll();
-
-	if ('IntersectionObserver' in window) {
-		const observer = new IntersectionObserver((entries) => {
-			const visible = entries.filter((entry) => entry.isIntersecting)
-				.sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-			if (!visible) return;
-			navLinks.forEach((link) => {
-				const active = link.hash === `#${visible.target.id}`;
-				link.classList.toggle('active', active);
-				if (active) link.setAttribute('aria-current', 'location');
-				else link.removeAttribute('aria-current');
-			});
-		}, { rootMargin: '-15% 0px -55% 0px', threshold: [0, 0.15, 0.35] });
-		navLinks.forEach((link) => {
-			const section = document.querySelector(link.hash);
-			if (section) observer.observe(section);
+	const sections = navLinks.map(link => document.querySelector(link.hash));
+	let queued = false;
+	let selected = null;
+	function updateNavigation() {
+		queued = false;
+		const range = document.documentElement.scrollHeight - window.innerHeight;
+		const fraction = range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0;
+		progress.style.transform = `scaleX(${fraction})`;
+		const atEnd = window.scrollY >= range - 2;
+		let current = 0;
+		sections.forEach((section, index) => {
+			if (atEnd || section.getBoundingClientRect().top <= window.innerHeight * 0.27) current = index;
 		});
+		// Several short sections can share the last scroll position.
+		const requested = navLinks.findIndex(link => link.hash === location.hash);
+		if (atEnd && requested >= 0 && sections[requested].getBoundingClientRect().top >= -2) {
+			current = requested;
+		}
+		const link = navLinks[current];
+		if (selected === link) return;
+		navigation.style.setProperty('--position', link.offsetTop + 'px');
+		navigation.style.setProperty('--height', link.offsetHeight + 'px');
+		selected?.removeAttribute('aria-current');
+		link.setAttribute('aria-current', 'location');
+		selected = link;
 	}
 
-	// Animate only after an element enters the viewport. Static content never
-	// depends on animation classes or an observer callback becoming available.
-	const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-	if ('IntersectionObserver' in window && 'animate' in document.documentElement && !reducedMotion.matches) {
-		const elements = Array.from(document.querySelectorAll(
-			'.hero-copy, .stat-card, .summary-panel, .section-heading, .experience-item, ' +
-			'.skill-tier, .info-panel, .certification-card, .project-card, .article-card'
-		));
-		const siblingCounts = new Map();
-		const delays = new Map();
-		const animations = new Set();
-		elements.forEach((element) => {
-			const index = siblingCounts.get(element.parentElement) || 0;
-			delays.set(element, Math.min(index, 3) * 80);
-			siblingCounts.set(element.parentElement, index + 1);
-		});
-		const revealObserver = new IntersectionObserver((entries) => {
-			entries.forEach((entry) => {
-				if (!entry.isIntersecting) return;
-				revealObserver.unobserve(entry.target);
-				if (reducedMotion.matches) return;
-				const animation = entry.target.animate([
-					{ opacity: 0, transform: 'translateY(34px)' },
-					{ opacity: 1, transform: 'none' }
-				], {
-					duration: 850,
-					delay: delays.get(entry.target),
-					easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)',
-					fill: 'backwards'
-				});
-				animations.add(animation);
-				animation.onfinish = () => animations.delete(animation);
-			});
-		}, { threshold: 0.08 });
-		elements.forEach((element) => revealObserver.observe(element));
-		reducedMotion.addEventListener('change', () => {
-			if (!reducedMotion.matches) return;
-			revealObserver.disconnect();
-			animations.forEach((animation) => animation.cancel());
-			animations.clear();
-		});
+	function queueUpdate() {
+		if (queued) return;
+		queued = true;
+		requestAnimationFrame(updateNavigation);
 	}
+	window.addEventListener('scroll', queueUpdate, { passive: true });
+	function refreshLayout() {
+		selected = null;
+		navLinks.forEach(link => link.removeAttribute('aria-current'));
+		queueUpdate();
+	}
+	window.addEventListener('resize', refreshLayout);
+	document.fonts.ready.then(refreshLayout);
+	window.addEventListener('hashchange', queueUpdate);
+	window.addEventListener('load', queueUpdate);
+	updateNavigation();
+
+	// Keep the page readable even when motion or browser APIs are disabled.
+	const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+	if (!('IntersectionObserver' in window) || !Element.prototype.animate) return;
+	const reveals = new Set();
+	function reveal(element, delay, start = '0 26px', duration = 760) {
+		const animation = element.animate([
+			{ opacity: 0, translate: start },
+			{ opacity: 1, translate: '0 0' }
+		], {
+			duration, delay, easing: 'cubic-bezier(.22,.7,.25,1)', fill: 'backwards'
+		});
+		reveals.add(animation);
+		animation.onfinish = animation.oncancel = () => reveals.delete(animation);
+	}
+
+	// Replay a job only after it has fully left the viewport.
+	const visibleJobs = new Set();
+	const jobs = new IntersectionObserver(entries => {
+		let delay = 0;
+		for (const entry of entries) {
+			const job = entry.target;
+			if (!entry.isIntersecting) {
+				visibleJobs.delete(job);
+				continue;
+			}
+			if (visibleJobs.has(job)) continue;
+			visibleJobs.add(job);
+			if (!motion.matches || job.matches(':focus-within')) continue;
+			reveal(job.querySelector('.experience-logo'), delay, '-20px 0');
+			reveal(job.querySelector('.experience-heading'), delay + 60, '0 32px', 850);
+			reveal(job.querySelector('.experience-meta'), delay + 120);
+			job.querySelectorAll('li').forEach((item, index) => {
+				reveal(item, delay + 180 + index * 105, '0 24px', 720);
+			});
+			delay = Math.min(240, delay + 150);
+		}
+	}, { threshold: 0 });
+	document.querySelectorAll('.experience-item').forEach(job => jobs.observe(job));
+
+	// Never leave keyboard focus inside a delayed, transparent reveal.
+	main.addEventListener('focusin', event => {
+		reveals.forEach(animation => {
+			if (animation.effect.target.contains(event.target)) animation.cancel();
+		});
+	});
+
+	const observer = new IntersectionObserver(entries => {
+		let delay = 0;
+		for (const entry of entries) {
+			if (!entry.isIntersecting) continue;
+			const element = entry.target;
+			observer.unobserve(element);
+			if (!motion.matches || element.matches(':focus-within')) continue;
+			reveal(element, delay);
+			delay = Math.min(delay + 75, 225);
+		}
+	}, { threshold: 0.06 });
+	document.querySelectorAll(
+		'.metrics > div, section h2, .industry-work > div, .project-card, .skills > div, ' +
+		'.article-card, .info-panel, .certification-card, #contact p, #contact .button'
+	).forEach(element => observer.observe(element));
+	motion.addEventListener('change', () => {
+		if (!motion.matches) reveals.forEach(animation => animation.cancel());
+	});
 })();
